@@ -1,0 +1,69 @@
+﻿
+> expense-tracker@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 31 modules transformed.
+node.exe : 
+[31mΓ£ù[39m Build 
+failed in 1.08s
+At C:\Program Files\no
+dejs\npm.ps1:29 char:3
++   & $NODE_EXE 
+$NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: ([31mΓ£ù[   
+ 39m Build failed     
+in 1.08s:String)     
+[], RemoteExcepti    
+on
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+[31merror during 
+build:
+[31mCould not 
+resolve "../context/Au
+thContext" from "src/c
+omponents/Auth/Protect
+edRoute.jsx"[31m
+file: [36mC:/Users/ay
+ush/Downloads/Expense 
+tracker/expense-tracke
+r/src/components/Auth/
+ProtectedRoute.jsx[31
+m
+    at getRollupError 
+(file:///C:/Users/ayus
+h/Downloads/Expense%20
+tracker/expense-tracke
+r/node_modules/rollup/
+dist/es/shared/parseAs
+t.js:402:41)
+    at error (file:///
+C:/Users/ayush/Downloa
+ds/Expense%20tracker/e
+xpense-tracker/node_mo
+dules/rollup/dist/es/s
+hared/parseAst.js:398:
+42)
+    at ModuleLoader.ha
+ndleInvalidResolvedId 
+(file:///C:/Users/ayus
+h/Downloads/Expense%20
+tracker/expense-tracke
+r/node_modules/rollup/
+dist/es/shared/node-en
+try.js:21710:24)
+    at file:///C:/User
+s/ayush/Downloads/Expe
+nse%20tracker/expense-
+tracker/node_modules/r
+ollup/dist/es/shared/n
+ode-entry.js:21670:26
+[39m

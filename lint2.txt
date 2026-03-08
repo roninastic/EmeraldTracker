@@ -1,0 +1,49 @@
+﻿
+> expense-tracker@0.0.0 lint
+> eslint .
+
+
+C:\Users\ayush\Downloads\Expense tracker\expense-tracker\src\components\Transactions\TransactionForm.jsx
+  24:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  22 |   useEffect(() => {
+  23 |     if (initialData) {
+> 24 |       setFormData(initialData);
+     |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  25 |     } else {
+  26 |       setFormData({
+  27 |         type: 'Expense',  react-hooks/set-state-in-effect
+
+C:\Users\ayush\Downloads\Expense tracker\expense-tracker\src\context\AuthContext.jsx
+  5:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\ayush\Downloads\Expense tracker\expense-tracker\src\context\FinanceContext.jsx
+   6:14  error    Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-refresh/only-export-components
+  21:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  19 |     if (user) {
+  20 |       const savedTx = localStorage.getItem(getStorageKey('transactions'));
+> 21 |       setTransactions(savedTx ? JSON.parse(savedTx) : []);
+     |       ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  22 |       
+  23 |       const savedBudgets = localStorage.getItem(getStorageKey('budgets'));
+  24 |       setBudgets(savedBudgets ? JSON.parse(savedBudgets) : {});  react-hooks/set-state-in-effect
+  35:6   warning  React Hook useEffect has a missing dependency: 'getStorageKey'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+  45:6   warning  React Hook useEffect has a missing dependency: 'getStorageKey'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+  49:6   warning  React Hook useEffect has a missing dependency: 'getStorageKey'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+  59:6   warning  React Hook useEffect has a missing dependency: 'getStorageKey'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+
+Γ£û 8 problems (4 errors, 4 warnings)
+

@@ -51,10 +51,13 @@ export const FinanceProvider = ({ children }) => {
   useEffect(() => {
     if (user) localStorage.setItem(getStorageKey('settings'), JSON.stringify(settings));
     
+    const root = document.documentElement;
+    root.classList.add('transition-colors', 'duration-500');
+
     if (settings.theme === 'dark' || (settings.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
+      root.classList.add('dark');
     } else {
-      document.documentElement.classList.remove('dark');
+      root.classList.remove('dark');
     }
   }, [settings, user, getStorageKey]);
 

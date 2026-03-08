@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Loader2 } from 'lucide-react';
+import Skeleton from '../Common/Skeleton';
 
 const ProtectedRoute = ({ children }) => {
   const { user, isLoading } = useAuth();
@@ -9,9 +9,16 @@ const ProtectedRoute = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background-light dark:bg-background-dark text-slate-500">
-        <Loader2 className="animate-spin mb-4" size={32} />
-        <p className="animate-pulse font-medium">Loading your secure dashboard...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background-light dark:bg-background-dark p-8">
+        <div className="w-full max-w-sm space-y-4">
+          <Skeleton className="h-12 w-12 mx-auto" variant="circle" />
+          <Skeleton className="h-8 w-3/4 mx-auto" />
+          <div className="space-y-2 pt-4">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-4 w-4/6" />
+          </div>
+        </div>
       </div>
     );
   }

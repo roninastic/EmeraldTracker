@@ -88,13 +88,8 @@ const MonthlyTrendChart = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 transition-colors h-full min-h-[300px] flex flex-col">
-       <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary">bar_chart</span>
-        Monthly Spending Trends
-      </h3>
-      
-      <div className="flex-1 w-full relative h-[250px]">
+    <div className="w-full h-[300px] flex flex-col">
+      <div className="flex-1 w-full relative h-full">
         <Bar data={data} options={options} />
       </div>
     </div>

@@ -75,18 +75,13 @@ const SpendingPieChart = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 transition-colors h-full min-h-[300px] flex flex-col">
-      <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary">pie_chart</span>
-        Spending Categories
-      </h3>
-      
+    <div className="w-full h-[300px] flex flex-col">
       {expenses.length === 0 ? (
         <div className="flex-1 flex items-center justify-center text-slate-500 dark:text-slate-400">
           No expense data to display
         </div>
       ) : (
-        <div className="flex-1 relative w-full h-[250px]">
+        <div className="flex-1 relative w-full h-full">
           <Pie data={chartData} options={options} />
         </div>
       )}
